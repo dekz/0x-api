@@ -1,0 +1,18 @@
+name: outtest
+on:
+  push:
+    paths:
+      - '.github/workflows/outtest.yml'
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - id: a
+        run: |
+          echo "ref=foo\$(echo hi)" >> $GITHUB_OUTPUT
+          echo "sha=abc123" >> $GITHUB_OUTPUT
+      - name: show
+        run: |
+          echo "RAW=[${{ steps.a.outputs }}]"
+          echo "REF=[${{ steps.a.outputs.ref }}]"
+          echo "TOJSON=[${{ toJSON(steps.a.outputs) }}]"
